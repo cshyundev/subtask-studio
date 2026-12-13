@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Segmentation comparison</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#192135;margin:0;background:#fff}
+main{max-width:1200px;margin:auto;padding:20px}h2{font-size:18px;margin:0;overflow-wrap:anywhere}
+small,p{color:#636d82;font-size:13px}.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:14px 0 20px}
+.numbers div{padding:10px 14px;background:#f3f4fa;border-radius:9px}.numbers b{font-size:22px;display:block}
+#legend{display:flex;gap:8px 16px;flex-wrap:wrap;margin-bottom:12px}#legend span{display:flex;align-items:center;gap:5px;font-size:13px;overflow-wrap:anywhere}
+i{width:11px;height:11px;border-radius:3px;display:inline-block;flex-shrink:0}
+.lane{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;margin:7px 0;font-size:13px;font-weight:600}
+.lane>div{height:32px;border-radius:6px;overflow:hidden;position:relative;background:#e3efeb}
+#diff{height:14px}.red{color:#b42545}button{border:0;cursor:pointer;font:inherit}
+.track button{position:absolute;top:0;bottom:0;padding:0;overflow:hidden;color:#fff;white-space:nowrap;box-shadow:inset -1px 0 white}
+#diff button{box-shadow:none;min-width:1px}button:hover{filter:brightness(1.15)}
+.head{position:absolute;width:2px;background:#fff;box-shadow:0 0 0 1px #132334;inset:0 auto 0 0;pointer-events:none}
+#slider{width:100%;accent-color:#5245cc;margin:0}
+#readout{background:#f6f7fb;padding:10px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+#video{display:block;width:100%;max-height:390px;background:#131b29;border-radius:9px;margin:10px 0}#video[hidden]{display:none}
+#errors{display:flex;gap:6px;flex-wrap:wrap}#errors button{padding:6px 9px;border-radius:6px;color:#9e2340;background:#fff0f4;font-size:12px}
+@media(max-width:500px){main{padding:12px}.lane{grid-template-columns:88px 1fr;font-size:12px}}
+</style></head>
+<body><main>
+<h2 id="title"></h2><div class="numbers" id="stats"></div>
+<div id="legend"></div>
+<video id="video" controls hidden playsinline></video>
+<div class="lane">Ground truth<div class="track" id="gt"></div></div>
+<div class="lane">Prediction<div class="track" id="pred"></div></div>
+<div class="lane red">Disagreement<div class="track" id="diff"></div></div>
+<div class="lane"><time id="time"></time><input type="range" min="0" value="0" id="slider" aria-label="Inspect timestamp"></div>
+<div id="readout"></div>
+<p>Select a red interval to inspect a disagreement. Attach the original video for synchronized playback.</p>
+<input type="file" accept="video/*" id="file" aria-label="Optional source video">
+<p id="note" role="status"></p><div id="errors"></div>
+</main>
+<script type="application/json" id="report"><!--REPORT_DATA--></script>
+<script>
+const $=id=>document.getElementById(id)
+const {truth,prediction,scores}=JSON.parse($('report').textContent)
+const duration=truth.duration_ms, video=$('video')
+const pct=x=>(100*x).toFixed(2)+'%'
+const time=t=>Math.floor(t/60000)+':'+(t%60000/1000).toFixed(3).padStart(6,'0')
+const colors=new Map(truth.categories.map(({name},i)=>[name,'hsl('+((247+i*139)%360)+' 49% 39%)']))
+colors.set('Idle','#747e8d')
+$('title').textContent=(truth.video||'Comparison')+' · '+time(duration)
+$('slider').max=duration-1
+for(const [key,value] of [['Time accuracy',pct(scores.time_accuracy)],['Boundary F1 ±1 s',pct(scores.boundary_f1_1s)],['Segment F1 @ 0.5',pct(scores.segment_f1_iou50)],['Work labeled idle',scores.work_seconds_at_risk+' s']]){
+  const box=document.createElement('div'),n=document.createElement('b')
+  n.textContent=value;box.append(key,n);$('stats').append(box)
+}
+for(const [label,color] of colors){
+  const swatch=document.createElement('i'),entry=document.createElement('span')
+  swatch.style.background=color;entry.append(swatch,label);$('legend').append(entry)
+}
+function bar(id,a,b,label,color){
+  const el=document.createElement('button')
+  el.style.left=pctExact(a);el.style.width=pctExact(b-a);el.style.background=color
+  el.title=time(a)+' – '+time(b)+' · '+label
+  el.setAttribute('aria-label',el.title)
+  if(id!=='diff' && (b-a)/duration>.12)el.textContent=label
+  el.onclick=()=>seek(a)
+  $(id).append(el)
+}
+function pctExact(ms){return 100*ms/duration+'%'}
+for(const [id,doc] of [['gt',truth],['pred',prediction]]){
+  for(const r of doc.segments)bar(id,r.start_ms,r.end_ms,r.label,colors.get(r.label))
+}
+let j=0,firstError
+for(const a of truth.segments){
+  while(prediction.segments[j].end_ms<=a.start_ms)j++
+  for(let k=j;k<prediction.segments.length;k++){
+    const b=prediction.segments[k]
+    if(b.start_ms>=a.end_ms)break
+    if(a.label===b.label)continue
+    const start=Math.max(a.start_ms,b.start_ms), end=Math.min(a.end_ms,b.end_ms)
+    firstError??=start
+    const text=a.label+' → '+b.label
+    bar('diff',start,end,text,'#ce3456')
+    if(end-start>1000){
+      const jump=document.createElement('button')
+      jump.textContent=time(start)+' · '+text+' ('+((end-start)/1000).toFixed(2)+' s)'
+      jump.onclick=()=>seek(start);$('errors').append(jump)
+    }
+  }
+}
+for(const track of document.querySelectorAll('.track')){
+  const head=document.createElement('div');head.className='head';track.append(head)
+}
+function display(ms){
+  ms=Math.max(0,Math.min(duration-1,ms))
+  $('slider').value=ms;$('time').textContent=time(ms)
+  const label=doc=>doc.segments.findLast(r=>r.start_ms<=ms).label
+  const gt=label(truth),pred=label(prediction)
+  $('readout').textContent='GT · '+gt+'     /     Prediction · '+pred+'     /     '+(gt===pred?'Match':'Mismatch')
+  $('readout').className=gt===pred?'':'red'
+  for(const head of document.querySelectorAll('.head'))head.style.left=pctExact(ms)
+}
+function seek(t){
+  display(t)
+  if(!video.hidden){video.pause();video.currentTime=t/1000}
+}
+let url
+$('file').onchange=e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  if(url)URL.revokeObjectURL(url)
+  video.hidden=true;url=URL.createObjectURL(file);video.src=url
+}
+video.onerror=()=>{$('note').textContent='Video unavailable. Try H.264 MP4.'}
+video.onloadedmetadata=()=>{
+  if(Math.abs(video.duration*1000-duration)>100){$('note').textContent='Video duration does not match.';return}
+  $('note').textContent='';video.hidden=false;seek(Number($('slider').value))
+}
+video.ontimeupdate=()=>{if(!video.hidden)display(Math.round(video.currentTime*1000))}
+$('slider').oninput=()=>seek(Number($('slider').value))
+display(firstError??0)
+</script></body></html>

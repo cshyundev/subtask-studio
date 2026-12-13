@@ -1,0 +1,444 @@
+{
+  "kind": "ground_truth",
+  "video": "packing_full.mp4",
+  "status": "provisional",
+  "categories": [
+    {
+      "name": "Prepare",
+      "description": "Getting or spreading loose clear bubble wrap on the table before wrapping a product."
+    },
+    {
+      "name": "Wrap product",
+      "description": "Putting a small product into bubble wrap or folding and pressing the plastic around it."
+    },
+    {
+      "name": "Tape wrapping",
+      "description": "Using a tape roll to secure the bubble-wrapped product, with plastic visible underneath."
+    },
+    {
+      "name": "Load carton",
+      "description": "Putting a bubble-wrapped parcel into an OPEN brown cardboard box."
+    },
+    {
+      "name": "Close and seal",
+      "description": "Closing cardboard flaps or handling tape above a CLOSED brown cardboard carton to seal it."
+    },
+    {
+      "name": "Transfer",
+      "description": "Holding the finished brown carton with both hands to carry or place it on the floor."
+    },
+    {
+      "name": "Return to bench",
+      "description": "Empty hands returning from the floor to the work table after delivery."
+    }
+  ],
+  "duration_ms": 660927,
+  "segments": [
+    {
+      "label": "Idle",
+      "cycle": 0,
+      "keep": false,
+      "start_ms": 0,
+      "end_ms": 4404
+    },
+    {
+      "label": "Prepare",
+      "cycle": 1,
+      "keep": true,
+      "start_ms": 4404,
+      "end_ms": 11728
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 1,
+      "keep": true,
+      "start_ms": 11728,
+      "end_ms": 22656
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 1,
+      "keep": true,
+      "start_ms": 22656,
+      "end_ms": 41925
+    },
+    {
+      "label": "Load carton",
+      "cycle": 1,
+      "keep": true,
+      "start_ms": 41925,
+      "end_ms": 47614
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 1,
+      "keep": true,
+      "start_ms": 47614,
+      "end_ms": 84618
+    },
+    {
+      "label": "Transfer",
+      "cycle": 1,
+      "keep": true,
+      "start_ms": 84618,
+      "end_ms": 88956
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 1,
+      "keep": true,
+      "start_ms": 88956,
+      "end_ms": 92209
+    },
+    {
+      "label": "Prepare",
+      "cycle": 2,
+      "keep": true,
+      "start_ms": 92209,
+      "end_ms": 98231
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 2,
+      "keep": true,
+      "start_ms": 98231,
+      "end_ms": 110010
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 2,
+      "keep": true,
+      "start_ms": 110010,
+      "end_ms": 126159
+    },
+    {
+      "label": "Load carton",
+      "cycle": 2,
+      "keep": true,
+      "start_ms": 126159,
+      "end_ms": 133433
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 2,
+      "keep": true,
+      "start_ms": 133433,
+      "end_ms": 162346
+    },
+    {
+      "label": "Transfer",
+      "cycle": 2,
+      "keep": true,
+      "start_ms": 162346,
+      "end_ms": 168151
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 2,
+      "keep": true,
+      "start_ms": 168151,
+      "end_ms": 170620
+    },
+    {
+      "label": "Prepare",
+      "cycle": 3,
+      "keep": true,
+      "start_ms": 170620,
+      "end_ms": 188372
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 3,
+      "keep": true,
+      "start_ms": 188372,
+      "end_ms": 198331
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 3,
+      "keep": true,
+      "start_ms": 198331,
+      "end_ms": 218535
+    },
+    {
+      "label": "Load carton",
+      "cycle": 3,
+      "keep": true,
+      "start_ms": 218535,
+      "end_ms": 224174
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 3,
+      "keep": true,
+      "start_ms": 224174,
+      "end_ms": 250684
+    },
+    {
+      "label": "Transfer",
+      "cycle": 3,
+      "keep": true,
+      "start_ms": 250684,
+      "end_ms": 256239
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 3,
+      "keep": true,
+      "start_ms": 256239,
+      "end_ms": 258575
+    },
+    {
+      "label": "Prepare",
+      "cycle": 4,
+      "keep": true,
+      "start_ms": 258575,
+      "end_ms": 268251
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 4,
+      "keep": true,
+      "start_ms": 268251,
+      "end_ms": 277394
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 4,
+      "keep": true,
+      "start_ms": 277394,
+      "end_ms": 294511
+    },
+    {
+      "label": "Load carton",
+      "cycle": 4,
+      "keep": true,
+      "start_ms": 294511,
+      "end_ms": 302102
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 4,
+      "keep": true,
+      "start_ms": 302102,
+      "end_ms": 336586
+    },
+    {
+      "label": "Transfer",
+      "cycle": 4,
+      "keep": true,
+      "start_ms": 336586,
+      "end_ms": 344060
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 4,
+      "keep": true,
+      "start_ms": 344060,
+      "end_ms": 346029
+    },
+    {
+      "label": "Prepare",
+      "cycle": 5,
+      "keep": true,
+      "start_ms": 346029,
+      "end_ms": 354054
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 5,
+      "keep": true,
+      "start_ms": 354054,
+      "end_ms": 363930
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 5,
+      "keep": true,
+      "start_ms": 363930,
+      "end_ms": 380096
+    },
+    {
+      "label": "Load carton",
+      "cycle": 5,
+      "keep": true,
+      "start_ms": 380096,
+      "end_ms": 386469
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 5,
+      "keep": true,
+      "start_ms": 386469,
+      "end_ms": 417350
+    },
+    {
+      "label": "Transfer",
+      "cycle": 5,
+      "keep": true,
+      "start_ms": 417350,
+      "end_ms": 422589
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 5,
+      "keep": true,
+      "start_ms": 422589,
+      "end_ms": 424608
+    },
+    {
+      "label": "Prepare",
+      "cycle": 6,
+      "keep": true,
+      "start_ms": 424608,
+      "end_ms": 435635
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 6,
+      "keep": true,
+      "start_ms": 435635,
+      "end_ms": 445712
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 6,
+      "keep": true,
+      "start_ms": 445712,
+      "end_ms": 461528
+    },
+    {
+      "label": "Load carton",
+      "cycle": 6,
+      "keep": true,
+      "start_ms": 461528,
+      "end_ms": 468818
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 6,
+      "keep": true,
+      "start_ms": 468818,
+      "end_ms": 501384
+    },
+    {
+      "label": "Transfer",
+      "cycle": 6,
+      "keep": true,
+      "start_ms": 501384,
+      "end_ms": 507006
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 6,
+      "keep": true,
+      "start_ms": 507006,
+      "end_ms": 509492
+    },
+    {
+      "label": "Prepare",
+      "cycle": 7,
+      "keep": true,
+      "start_ms": 509492,
+      "end_ms": 524791
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 7,
+      "keep": true,
+      "start_ms": 524791,
+      "end_ms": 533032
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 7,
+      "keep": true,
+      "start_ms": 533032,
+      "end_ms": 545812
+    },
+    {
+      "label": "Load carton",
+      "cycle": 7,
+      "keep": true,
+      "start_ms": 545812,
+      "end_ms": 552786
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 7,
+      "keep": true,
+      "start_ms": 552786,
+      "end_ms": 580880
+    },
+    {
+      "label": "Transfer",
+      "cycle": 7,
+      "keep": true,
+      "start_ms": 580880,
+      "end_ms": 585702
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 7,
+      "keep": true,
+      "start_ms": 585702,
+      "end_ms": 587403
+    },
+    {
+      "label": "Prepare",
+      "cycle": 8,
+      "keep": true,
+      "start_ms": 587403,
+      "end_ms": 598548
+    },
+    {
+      "label": "Wrap product",
+      "cycle": 8,
+      "keep": true,
+      "start_ms": 598548,
+      "end_ms": 607507
+    },
+    {
+      "label": "Tape wrapping",
+      "cycle": 8,
+      "keep": true,
+      "start_ms": 607507,
+      "end_ms": 621688
+    },
+    {
+      "label": "Load carton",
+      "cycle": 8,
+      "keep": true,
+      "start_ms": 621688,
+      "end_ms": 626926
+    },
+    {
+      "label": "Close and seal",
+      "cycle": 8,
+      "keep": true,
+      "start_ms": 626926,
+      "end_ms": 652368
+    },
+    {
+      "label": "Transfer",
+      "cycle": 8,
+      "keep": true,
+      "start_ms": 652368,
+      "end_ms": 657207
+    },
+    {
+      "label": "Return to bench",
+      "cycle": 8,
+      "keep": true,
+      "start_ms": 657207,
+      "end_ms": 658808
+    },
+    {
+      "label": "Idle",
+      "cycle": 8,
+      "keep": false,
+      "start_ms": 658808,
+      "end_ms": 660927
+    }
+  ]
+}

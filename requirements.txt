@@ -1,0 +1,12 @@
+# Video decoding, presets and image processing
+av==18.1.1
+pillow==13.0.0
+PyYAML==6.0.4
+
+# Local web app and its test client
+starlette==1.10.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+httpx2==2.18.1
+
+# For local inference, also install Imajev and the weights as described in SETUP.md.

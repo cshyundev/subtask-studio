@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluate · Subtask Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/navigation.js" defer></script>
+<script src="/static/evaluate.js" defer></script>
+</head><body>
+<header></header>
+<main class="wrap">
+  <h1>Evaluate a prediction</h1>
+  <p class="intro">Choose the JSON files from Annotate and Segment for the same video. You can compare them without running the model again.</p>
+  <section class="panel">
+    <div class="row wraprow pair">
+      <label>Ground truth JSON<input type="file" id="reference" accept=".json"></label>
+      <label>Prediction JSON<input type="file" id="prediction" accept=".json"></label>
+      <button id="compare" class="primary" disabled>Compare</button>
+    </div>
+    <div class="row wraprow">
+      <span class="grow"></span>
+      <button id="download" class="link" hidden>Download HTML report ↓</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <iframe class="panel" id="report" title="Timeline comparison" hidden></iframe>
+</main>
+</body></html>

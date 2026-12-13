@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtask Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/navigation.js" defer></script>
+<script src="/static/segment.js" defer></script>
+</head>
+<body>
+<header></header>
+<main class="wrap">
+  <h1>Segment a video</h1>
+  <p class="intro">Add one continuous recording and list the steps in order. Run Imajev-2B to get a prediction without ground truth.</p>
+  <div class="grid">
+    <div class="left">
+      <section class="panel source">
+        <div class="heading"><h2>Video</h2><span id="meta"></span><button class="link" id="remove" hidden>Remove</button></div>
+        <input id="file" hidden type="file" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv,.avi">
+        <div id="drop">
+          <button id="browse" type="button">
+            <svg class="poster" viewBox="0 0 156 104" aria-hidden="true">
+              <rect x="31" y="17" width="94" height="68" rx="11" fill="#dbd9ff" stroke="#a6a2ed" transform="rotate(-11 78 51)"/>
+              <rect x="31" y="19" width="94" height="68" rx="10" fill="#fff" stroke="#918ae8" stroke-width="1.5" transform="rotate(7 78 53)"/>
+              <rect x="29" y="23" width="98" height="67" rx="10" fill="#6255df" stroke="#5041ce" stroke-width="1.5"/>
+              <path d="M70 41q0-3 3-2l20 12q3 2 0 4L73 67q-3 1-3-2z" fill="white"/>
+              <path d="M41 79h18m6 0h9m6 0h34" stroke="#c3c4ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M15 33v10m-5-5h10m117 28v14m-7-7h14" stroke="#968bee" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+            <b>Drop a video here</b><small>MP4, MOV, WebM, MKV or AVI</small>
+            <span class="browseBtn"><svg viewBox="0 0 24 24"><path d="M3 19V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z M4 11h16"/></svg>Browse files</span>
+          </button>
+          <div id="stage" hidden>
+            <video id="video" controls playsinline preload="metadata"></video>
+            <span id="live" hidden></span><span id="codec" hidden>Preview unavailable in this browser. You can still run segmentation.</span>
+          </div>
+        </div>
+        <div class="fileline" hidden id="fileline"><b id="filename"></b><span class="grow"></span><button class="link" id="replace">Replace video</button></div>
+        <button id="sample" hidden>
+          <video muted playsinline preload="metadata" aria-hidden="true" id="thumb"></video>
+          <span><b>Try a sample video</b><small><span id="sampleName"></span> · Runs on the entire video</small></span>
+          <span class="grow"></span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </section>
+      <div id="progress" class="panel" hidden role="status">
+        <div class="heading"><strong id="status"></strong><span class="grow"></span><button class="link" id="cancel">Cancel</button></div>
+        <progress id="meter" max="1"></progress>
+      </div>
+      <section id="result" class="panel" hidden>
+        <div class="heading"><h2>Segments</h2><span id="count"></span><span class="grow"></span>
+          <button id="csv" class="outline">CSV ↓</button><button id="json" class="outline">Prediction JSON ↓</button>
+        </div>
+        <div id="timeline" aria-label="Segment timeline"></div>
+        <div class="ticks"><span>00:00</span><span class="grow"></span><span id="duration"></span></div>
+        <div class="row"><small id="summary"></small><span class="grow"></span><label><input type="checkbox" id="skip"> Skip idle</label></div>
+        <div id="list"></div>
+      </section>
+    </div>
+    <section class="panel settings">
+      <fieldset id="controls">
+        <div class="heading"><h2>Task sequence</h2><span class="grow"></span><select id="preset" aria-label="Category preset">
+          <option value="custom">Custom</option>
+        </select></div>
+        <p>Enter categories in order. Expand a step to add visual details.</p>
+        <div id="steps"></div>
+        <button id="add">＋ &nbsp;Add category</button>
+        <label class="partial"><input id="partial" type="checkbox"> Video starts mid-cycle</label>
+      </fieldset>
+      <div class="info"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 13-5l3 3M20 4v5h-5M20 13a8 8 0 0 1-13 5l-3-3M4 20v-5h5"/></svg>Steps repeat in order. Idle time is detected separately.</div>
+      <div id="error" hidden role="alert"></div>
+      <button id="run" disabled><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg><span>Run segmentation</span></button>
+    </section>
+  </div>
+</main>
+</body></html>
