@@ -1,0 +1,37 @@
+# Local environment, model weights and credentials
+.venv/
+.local/
+.env
+.env.*
+*.pem
+*.key
+*.safetensors
+*.pt
+*.pth
+*.parquet
+
+# Local recordings, labels and generated output
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+/data/*
+!/data/ground_truth/
+/data/ground_truth/*
+!/data/ground_truth/packing_full.json
+/outputs/
+/comparison.html
+*-prediction.json
+*-prediction.csv
+*-ground-truth.json
+
+# Python, editor and OS caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
